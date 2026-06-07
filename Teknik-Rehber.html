@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>megaderi — Teknik Rehber</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=Jost:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:oklch(0.158 0.008 70); --ink-1:oklch(0.20 0.01 70); --ink-2:oklch(0.235 0.012 72);
+    --cream:oklch(0.94 0.012 82); --dim:oklch(0.76 0.012 82); --faint:oklch(0.56 0.01 80);
+    --gold:oklch(0.815 0.090 84); --line:color-mix(in oklch,var(--cream) 14%,transparent);
+    --serif:'Bodoni Moda',serif; --sans:'Jost',sans-serif; --mono:'Space Mono',monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:880px;margin:0 auto;padding:72px 28px 120px;}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.8em;}
+  .kicker::before{content:"";width:30px;height:1px;background:var(--gold);}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,7vw,76px);line-height:1;letter-spacing:-.01em;margin:22px 0 0;}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(26px,4vw,40px);margin:0 0 6px;letter-spacing:-.01em;}
+  h3{font-family:var(--sans);font-weight:500;font-size:18px;margin:28px 0 8px;color:var(--cream);}
+  p{color:var(--dim);max-width:64ch;}
+  a{color:var(--gold);}
+  .lead{font-size:19px;color:var(--dim);margin-top:26px;}
+  section{padding-top:60px;margin-top:60px;border-top:1px solid var(--line);}
+  .sechead{display:flex;align-items:baseline;gap:16px;margin-bottom:18px;}
+  .idx{font-family:var(--mono);color:var(--gold);font-size:14px;letter-spacing:.1em;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px;}
+  @media(max-width:680px){.grid2{grid-template-columns:1fr;}}
+  .card{border:1px solid var(--line);padding:24px;background:var(--ink-1);}
+  .card .role{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);}
+  .card .pick{font-family:var(--serif);font-size:23px;margin:8px 0 10px;color:var(--cream);}
+  .card p{font-size:14px;margin:0;}
+  ul{color:var(--dim);padding-left:18px;} li{margin:6px 0;}
+  li b{color:var(--cream);font-weight:500;}
+  pre{background:#0d0c0a;border:1px solid var(--line);border-left:2px solid var(--gold);padding:20px 22px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.7;color:#d9d4c8;border-radius:2px;}
+  pre .c{color:var(--faint);} pre .k{color:var(--gold);} pre .s{color:#b9c7a6;}
+  code{font-family:var(--mono);font-size:.88em;color:var(--gold);background:var(--ink-2);padding:1px 6px;border-radius:2px;}
+  table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px;}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:400;}
+  td code{font-size:12px;}
+  .ep{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13px;}
+  .meth{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.05em;padding:3px 8px;border:1px solid var(--line);border-radius:2px;min-width:52px;text-align:center;}
+  .GET{color:#9ec2a0;border-color:#9ec2a050;} .POST{color:var(--gold);border-color:#c9a35e50;}
+  .PUT{color:#9bb4d4;border-color:#9bb4d450;} .DEL{color:#d49b9b;border-color:#d49b9b50;}
+  .ep .d{color:var(--faint);font-family:var(--sans);font-size:13px;margin-left:auto;}
+  .note{font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.03em;margin-top:14px;line-height:1.7;}
+  .back{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);text-decoration:none;border:1px solid var(--line);padding:11px 20px;display:inline-block;transition:.3s;}
+  .back:hover{border-color:var(--gold);color:var(--gold);}
+  .wordmark{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;}
+  .wordmark .dot{color:var(--gold);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="index.html">← Siteyi Aç</a>
+
+  <div style="margin-top:46px;">
+    <div class="kicker">Geliştirici Rehberi · Mimari</div>
+    <h1>Tasarımdan<br/>üretime.</h1>
+    <p class="lead">Bu doküman, <span class="wordmark">megaderi<span class="dot">.</span></span> prototipinin canlı bir siteye nasıl dönüştürüleceğini özetler: teknoloji yığını, tasarım sistemi, hero/header yaklaşımı ve blog yönetimi için veritabanı + API iskeleti.</p>
+    <p class="note">Bu prototip React + JSX ile, harici bağımlılık olmadan kuruldu. Aşağıdaki yığın, onu eksiksiz bir prodüksiyon uygulamasına taşımanın önerilen yoludur.</p>
+  </div>
+
+  <!-- 01 TECH STACK -->
+  <section>
+    <div class="sechead"><span class="idx">01</span><h2>Teknoloji Yığını</h2></div>
+    <p>Statik hızda bir vitrin + dinamik bir blog yönetimi için ideal denge: <b>Next.js</b>. Sayfalar statik (SSG) üretilir, blog admin’i ise sunucu tarafı (API Routes/Server Actions) ile çalışır. Tek repoda hem frontend hem backend.</p>
+    <div class="grid2">
+      <div class="card"><div class="role">Frontend</div><div class="pick">Next.js 14 (App Router)</div><p>SSG ile yıldırım hızında vitrin, gerektiğinde SSR. React tabanlı — bu prototip neredeyse bire bir taşınır.</p></div>
+      <div class="card"><div class="role">Stil</div><div class="pick">Tailwind CSS</div><p>Bu prototipteki token’lar (siyah/altın, Bodoni/Jost) doğrudan <code>tailwind.config</code>’e theme olarak girer.</p></div>
+      <div class="card"><div class="role">Animasyon</div><div class="pick">Framer Motion + Lenis</div><p>Scroll-reveal, parallax ve yumuşak (smooth) kaydırma için. GSAP ScrollTrigger de güçlü bir alternatif.</p></div>
+      <div class="card"><div class="role">Backend / API</div><div class="pick">Next API Routes + Prisma</div><p>Ayrı bir sunucuya gerek yok. Prisma ORM tip güvenli sorgular sağlar.</p></div>
+      <div class="card"><div class="role">Veritabanı</div><div class="pick">PostgreSQL (Neon / Supabase)</div><p>İlişkisel, güvenilir, ücretsiz katmanlı. SQLite ile lokal başlanabilir.</p></div>
+      <div class="card"><div class="role">Görsel & Medya</div><div class="pick">Cloudinary / UploadThing</div><p>Blog kapak görselleri için CDN + otomatik optimizasyon. <code>next/image</code> ile servis edilir.</p></div>
+      <div class="card"><div class="role">Kimlik (Admin)</div><div class="pick">Auth.js (NextAuth)</div><p>Tek yöneticili giriş için credentials provider yeterli. Oturum çerez tabanlı.</p></div>
+      <div class="card"><div class="role">Editör</div><div class="pick">Tiptap / MDX</div><p>Blog gövdesi için zengin metin editörü. Bu prototipteki düz-metin alanının yerini alır.</p></div>
+    </div>
+    <p class="note">Daha hafif bir alternatif: vitrin için <b>Astro</b> + içerik için <b>headless CMS</b> (Sanity / Strapi). Kod yazmadan yönetim isteniyorsa bu rota daha kısadır.</p>
+  </section>
+
+  <!-- 02 DESIGN -->
+  <section>
+    <div class="sechead"><span class="idx">02</span><h2>Tasarım Konsepti</h2></div>
+    <p>Konsept tek kelimeyle: <i style="font-family:var(--serif);color:var(--cream)">ağırlık</i>. Deri gibi koyu, dokulu ve zamanla güzelleşen bir his. Bu prototipte uygulanan sistem:</p>
+    <h3>Renk</h3>
+    <ul>
+      <li><b>Zemin</b> — sıcak mürekkep-siyahı <code>oklch(0.158 0.008 70)</code>; saf siyah değil, hafif kahve tonlu.</li>
+      <li><b>Metin</b> — krem <code>oklch(0.94 0.012 82)</code>, asla saf beyaz.</li>
+      <li><b>Aksan</b> — şampanya altını <code>oklch(0.815 0.09 84)</code>. Sarı değil; doygunluğu kontrollü.</li>
+      <li>Tüm hairline’lar krem/altının %14–30 şeffaf karışımı — sert çizgi yok.</li>
+    </ul>
+    <h3>Tipografi</h3>
+    <ul>
+      <li><b>Bodoni Moda</b> — başlıklar. Yüksek kontrastlı, editöryel, moda-evi hissi.</li>
+      <li><b>Jost</b> — gövde. Geometrik, zarif, okunaklı.</li>
+      <li><b>Space Mono</b> — etiketler, numaralı index’ler, fiyatlar. Atölye/teknik dokunuş.</li>
+    </ul>
+    <h3>Mikro-animasyonlar & UX detayları</h3>
+    <ul>
+      <li><b>Scroll-reveal</b> — her bölüm aşağıdan yükselerek/clip ile belirir.</li>
+      <li><b>Hero parallax</b> — kemer ve toka görselleri farklı hızlarda kayar.</li>
+      <li><b>Altın imleç halkası</b> — etkileşimli ögelerde büyüyen özel cursor (difference blend).</li>
+      <li><b>Marquee</b> — “tam tabaka deri · el dikişi” gibi imza ifadeler akar.</li>
+      <li><b>Sayaç animasyonu</b>, hover’da ürün kartı zoom, yumuşak sayfa geçişleri.</li>
+      <li><b>megaderi’ye özel</b>: ürün detayında “patina/yaşlanma” zaman çizelgesi, ölçü rehberi, her kemerin ustası/tabakhanesinin şeffaf gösterimi.</li>
+    </ul>
+  </section>
+
+  <!-- 03 HERO/HEADER -->
+  <section>
+    <div class="sechead"><span class="idx">03</span><h2>Hero &amp; Header Kodu</h2></div>
+    <p>Bu prototipin tüm frontend kodu projededir ve doğrudan kullanılabilir: <code>Home.jsx</code> (hero + parallax), <code>Header.jsx</code> (sabit nav, dil değişimi, mobil menü), <code>styles.css</code> (token’lar). Aşağıda Next.js + Tailwind + Framer Motion’a uyarlanmış öz bir hero örneği:</p>
+    <pre><span class="c">// components/Hero.tsx — Next.js + Tailwind + Framer Motion</span>
+<span class="k">'use client'</span>
+import { motion, useScroll, useTransform } from <span class="s">'framer-motion'</span>
+import { useRef } from <span class="s">'react'</span>
+
+export default function Hero() {
+  const ref = useRef(null)
+  const { scrollYProgress } = useScroll({ target: ref })
+  const y = useTransform(scrollYProgress, [0, 1], [0, -120])
+
+  return (
+    &lt;section ref={ref} className=<span class="s">"min-h-screen flex items-center bg-ink text-cream"</span>&gt;
+      &lt;div className=<span class="s">"mx-auto max-w-7xl px-8 grid lg:grid-cols-[1.5fr_1fr] gap-12 items-center"</span>&gt;
+        &lt;div&gt;
+          &lt;p className=<span class="s">"font-mono text-xs tracking-[.34em] text-gold uppercase"</span>&gt;
+            El Yapımı Deri Kemer · 1987’den beri
+          &lt;/p&gt;
+          &lt;h1 className=<span class="s">"font-serif text-[9vw] leading-[.96] mt-8"</span>&gt;
+            Belde &lt;em className=<span class="s">"text-gold not-italic font-serif italic"</span>&gt;taşınan&lt;/em&gt; zanaat.
+          &lt;/h1&gt;
+        &lt;/div&gt;
+        &lt;motion.div style={{ y }}&gt;
+          &lt;img src=<span class="s">"/belts/hero.jpg"</span> alt=<span class="s">"megaderi kemer"</span> className=<span class="s">"w-full"</span> /&gt;
+        &lt;/motion.div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  )
+}</pre>
+    <p class="note">tailwind.config → theme.extend.colors: { ink:'oklch(.158 .008 70)', cream:'oklch(.94 .012 82)', gold:'oklch(.815 .09 84)' } · fontFamily: { serif:['Bodoni Moda'], sans:['Jost'], mono:['Space Mono'] }</p>
+  </section>
+
+  <!-- 04 DB + API -->
+  <section>
+    <div class="sechead"><span class="idx">04</span><h2>Blog Yönetimi — DB &amp; API</h2></div>
+    <p>Bu prototipte admin paneli (kullanıcı adı: parola <code>megaderi</code>) tarayıcı belleğinde (localStorage) çalışır. Prodüksiyonda bunu bir veritabanı + API ile değiştireceksiniz. Çok dilli (TR/EN) yapı için iki yaklaşım var; aşağıdaki şema <b>JSON alan</b> yaklaşımını kullanır (basit ve esnek).</p>
+
+    <h3>Veritabanı Şeması (Prisma)</h3>
+    <pre><span class="c">// schema.prisma</span>
+model <span class="k">Post</span> {
+  id          String   @id @default(cuid())
+  slug        String   @unique          <span class="c">// URL: /blog/deri-bakimi</span>
+  title       Json                       <span class="c">// { tr: "...", en: "..." }</span>
+  excerpt     Json
+  body        Json
+  category    Json
+  coverUrl    String?                    <span class="c">// Cloudinary URL</span>
+  readMinutes Int      @default(5)
+  featured    Boolean  @default(false)
+  status      Status   @default(DRAFT)   <span class="c">// DRAFT | PUBLISHED</span>
+  publishedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  author      User     @relation(fields: [authorId], references: [id])
+  authorId    String
+}
+
+model <span class="k">User</span> {
+  id       String @id @default(cuid())
+  email    String @unique
+  password String                        <span class="c">// bcrypt hash</span>
+  name     String
+  posts    Post[]
+}
+
+enum <span class="k">Status</span> { DRAFT  PUBLISHED }</pre>
+    <p class="note">Alternatif: tam SEO/çeviri kontrolü için ayrı <code>PostTranslation</code> tablosu (postId + locale + alanlar). JSON yaklaşımı küçük ekipler için daha hızlıdır.</p>
+
+    <h3>REST API Uçları (Next.js Route Handlers)</h3>
+    <div style="margin-top:8px;">
+      <div class="ep"><span class="meth GET">GET</span> /api/posts<span class="d">Yayınlanmış yazıları listele (public)</span></div>
+      <div class="ep"><span class="meth GET">GET</span> /api/posts/[slug]<span class="d">Tek yazı (public)</span></div>
+      <div class="ep"><span class="meth POST">POST</span> /api/admin/posts<span class="d">Yeni yazı oluştur 🔒</span></div>
+      <div class="ep"><span class="meth PUT">PUT</span> /api/admin/posts/[id]<span class="d">Yazıyı güncelle 🔒</span></div>
+      <div class="ep"><span class="meth DEL">DEL</span> /api/admin/posts/[id]<span class="d">Yazıyı sil 🔒</span></div>
+      <div class="ep"><span class="meth POST">POST</span> /api/admin/upload<span class="d">Kapak görseli yükle → CDN URL 🔒</span></div>
+    </div>
+    <p class="note">🔒 = Auth.js oturumu gerektirir. Public uçlar yalnızca <code>status: PUBLISHED</code> döner.</p>
+
+    <h3>Örnek CRUD — Route Handler</h3>
+    <pre><span class="c">// app/api/admin/posts/route.ts</span>
+import { prisma } from <span class="s">'@/lib/prisma'</span>
+import { auth } from <span class="s">'@/lib/auth'</span>
+import { NextResponse } from <span class="s">'next/server'</span>
+
+<span class="c">// CREATE</span>
+export async function <span class="k">POST</span>(req: Request) {
+  const session = await auth()
+  if (!session) return NextResponse.json({ error: <span class="s">'Yetkisiz'</span> }, { status: 401 })
+
+  const data = await req.json()
+  const post = await prisma.post.create({
+    data: {
+      slug: slugify(data.title.tr),
+      title: data.title, excerpt: data.excerpt, body: data.body,
+      category: data.category, coverUrl: data.coverUrl,
+      featured: data.featured, readMinutes: data.readMinutes,
+      status: data.publish ? <span class="s">'PUBLISHED'</span> : <span class="s">'DRAFT'</span>,
+      publishedAt: data.publish ? new Date() : null,
+      authorId: session.user.id,
+    },
+  })
+  <span class="c">// yalnızca bir öne çıkan yazı olsun</span>
+  if (post.featured)
+    await prisma.post.updateMany({
+      where: { id: { not: post.id } }, data: { featured: false },
+    })
+  return NextResponse.json(post, { status: 201 })
+}
+
+<span class="c">// LIST (admin: taslaklar dahil)</span>
+export async function <span class="k">GET</span>() {
+  const session = await auth()
+  if (!session) return NextResponse.json({ error: <span class="s">'Yetkisiz'</span> }, { status: 401 })
+  const posts = await prisma.post.findMany({ orderBy: { createdAt: <span class="s">'desc'</span> } })
+  return NextResponse.json(posts)
+}</pre>
+    <pre><span class="c">// app/api/admin/posts/[id]/route.ts — UPDATE & DELETE</span>
+export async function <span class="k">PUT</span>(req: Request, { params }) {
+  await requireAuth()
+  const data = await req.json()
+  const post = await prisma.post.update({ where: { id: params.id }, data })
+  return NextResponse.json(post)
+}
+
+export async function <span class="k">DELETE</span>(_: Request, { params }) {
+  await requireAuth()
+  await prisma.post.delete({ where: { id: params.id } })
+  return NextResponse.json({ ok: true })
+}</pre>
+    <p class="note">Bu prototipteki <code>Admin.jsx</code> bileşeni tam olarak bu sözleşmeye göre yazıldı: form alanları (TR/EN başlık, özet, gövde, kategori, kapak, öne çıkan, tarih) şemadaki alanlarla bire bir eşleşir. <code>fetch('/api/admin/posts', …)</code> çağrılarını localStorage’ın yerine koymak yeterlidir.</p>
+  </section>
+
+  <!-- 05 NEXT STEPS -->
+  <section>
+    <div class="sechead"><span class="idx">05</span><h2>Sonraki Adımlar</h2></div>
+    <ul>
+      <li>Gerçek <b>ürün fotoğrafları</b> ve <b>logo</b> sağlayın — prototipteki tüm <code>.ph</code> placeholder’lar bunlarla değişecek.</li>
+      <li>İletişim formunu bir e-posta servisine bağlayın (Resend / Postmark) ve haritayı gerçek koordinatla (Mapbox/Google) değiştirin.</li>
+      <li>Blog gövdesi için Tiptap zengin editörünü ekleyin; düz metin yerine biçimli içerik.</li>
+      <li>SEO: her sayfa için <code>generateMetadata</code>, çok dilli <code>hreflang</code>, sitemap.</li>
+      <li>Analytics (Plausible/Umami) ve performans bütçesi (Lighthouse 95+).</li>
+    </ul>
+    <div style="margin-top:40px;"><a class="back" href="index.html">← Canlı Prototipe Dön</a></div>
+  </section>
+
+  <p style="margin-top:80px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;">megaderi · teknik rehber · İzmir</p>
+
+</div>
+</body>
+</html>
